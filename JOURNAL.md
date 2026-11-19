@@ -193,3 +193,22 @@ Format : date/heure – ce qui a été fait – problèmes (message exact, cause
 | T7 | Dépassement de 75 % du TTR | (cron) | Ajout Support N2 | OK (ticket 7 : N1 + N2 après `slaticket`) |
 | T8 | Visibilité | claire.dubois / julien.favre | Marketing seulement / ses tickets | OK |
 | T9 | Connexion LDAP par profil | julien, claire, kevin, resp.info | Self-Service / Observer / Technician / Super-Admin | OK |
+
+### 8. Mises à jour et sauvegardes
+- `glpi/backup/glpi-backup.sh` → `/usr/local/sbin`, cron `30 1 * * *` root : `mariadb-dump` + archive `/etc/glpi` et `/var/lib/glpi` (marketplace inclus) + SHA-256, rétention 14 jours, journal `/var/log/glpi/backup.log`.
+- **Problème** : avalanche d'avertissements `tar: … l'horodatage 2027-11-19 … est situé dans le futur` au test de restauration. Cause : le cache Symfony de GLPI (`_cache`) utilise la date de modification comme date d'expiration. Solution : `_cache` et `_sessions` exclus de l'archive (régénérés automatiquement) → archive de 4,3 Mo à 2,1 Mo.
+- Test de restauration (`glpi-restore-test.sh`) : base restaurée dans `glpi_restore_test` et comparée table par table (identique), fichiers clés présents (`config_db.php`, `glpicrypt.key`, plugin). Réussi.
+- `unattended-upgrades` actif sur les VM Debian (`20auto-upgrades`, journaux dans `/var/log/unattended-upgrades/`).
+- GLPI 12.0.2 / GLPI Inventory 1.7.0 = dernières versions au 19.11.2026 : pas de mise à jour mineure à tester ; procédure écrite (rapport ch. 13).
+
+### Agents : « Demander un inventaire »
+- Le bouton n'est pas sur la fiche de l'agent mais sur la fiche de l'**ordinateur** lié (bloc *Agent*, petite icône à côté du libellé). Test : réponse `Demandé à 12:43:29`, l'agent de srv-gsi-01 lance aussitôt un inventaire puis la tâche SNMP.
+- Les agents Linux avaient un port `NULL` en base (l'agent Windows : 62354) ; port 62354 renseigné sur leur fiche (GLPI utilise de toute façon 62354 par défaut).
+
+### Rapport, wiki, guide
+- Rapport Markdown dans `docs/` (15 chapitres + page d'accueil du wiki), 125 captures.
+- PDF : `infra/doc/build-pdf.py` (pandoc → HTML autonome → Chromium/Playwright → PDF A4 avec page de titre, table des matières numérotée, pieds de page). Écart : pas de LaTeX ni WeasyPrint sur le poste Windows (WeasyPrint demande GTK) ; le rendu Chromium donne le même résultat. L'annexe « Connexions » avec mots de passe est générée depuis `secrets/` au moment de la construction : uniquement dans le PDF.
+- **Problème** : `The extension 'attributes' is not supported for markdown` → lecteur pandoc `markdown` simple.
+- Wiki MkDocs Material (`mkdocs build --strict` sans erreur) ; page d'accueil = page de garde avec toutes les connexions **sans mot de passe**. Communauté SNMP masquée sur la capture `snmp-04a` ; mot de passe commun retiré du journal et des scripts (lu dans `secrets.json`).
+- Contrôle avant publication : chaque valeur de `secrets.json` recherchée dans les 223 fichiers suivis par Git → aucune fuite ; `secrets/`, `iso/`, `rendu/` (PDF avec annexe), `site/` exclus.
+- `GUIDE-POC.md` (antisèche semaine 8) et `CHECKLIST.md` (cahier des charges ligne par ligne).
