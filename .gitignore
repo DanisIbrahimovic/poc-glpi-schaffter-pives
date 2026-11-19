@@ -1,0 +1,15 @@
+# Secrets (mots de passe, clés) : jamais publiés
+secrets/
+# Images d'installation (trop lourdes)
+iso/
+*.iso
+# Fichiers VMware éventuels
+*.vmdk
+*.nvram
+*.vmem
+*.lck/
+# Python
+__pycache__/
+site/
+# PDF : son annexe contient les mots de passe du labo (rendu sur Moodle uniquement)
+rendu/

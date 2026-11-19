@@ -1,0 +1,8 @@
+# Impose un canal chiffré (SSF >= 128, donc StartTLS) pour toute authentification simple (bind
+# avec mot de passe) : aucun mot de passe ne circule en clair sur le réseau.
+# Appliqué en dernier par rebuild-ldap.sh. Ensuite, administrer la base avec :
+#   ldapmodify -ZZ -H ldap://srv-lin1-01.schaffter.lan -D cn=admin,dc=schaffter,dc=lan -W ...
+dn: cn=config
+changetype: modify
+replace: olcSecurity
+olcSecurity: simple_bind=128

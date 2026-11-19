@@ -1,0 +1,109 @@
+# Généré par ldap/gen-ldif.py - ne pas modifier à la main
+
+dn: cn=g-direction,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-direction
+description:: RGlyZWN0aW9uIChQREcgZXQgY29taXTDqSBkZSBkaXJlY3Rpb24p
+member: uid=laurent.schaffter,ou=users,dc=schaffter,dc=lan
+member: uid=sophie.meyer,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-marketing,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-marketing
+description:: RMOpcGFydGVtZW50IE1hcmtldGluZw==
+member: uid=claire.dubois,ou=users,dc=schaffter,dc=lan
+member: uid=julien.favre,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-exploitation,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-exploitation
+description:: RMOpcGFydGVtZW50IEV4cGxvaXRhdGlvbiAoZGlyZWN0aW9uKQ==
+member: uid=marc.rochat,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-informatique,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-informatique
+description: Service Informatique
+member: uid=resp.info,ou=users,dc=schaffter,dc=lan
+member: uid=kevin.morel,ou=users,dc=schaffter,dc=lan
+member: uid=nicolas.jeanneret,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-facilities,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-facilities
+description: Service Facilities
+member: uid=nathalie.girard,ou=users,dc=schaffter,dc=lan
+member: uid=david.bonvin,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-service-clientele,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-service-clientele
+description:: RMOpcGFydGVtZW50IFNlcnZpY2UgY2xpZW50w6hsZSAoZGlyZWN0aW9uKQ==
+member: uid=isabelle.perret,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-clientele-yverdon,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-clientele-yverdon
+description:: U2VydmljZSBjbGllbnTDqGxlIFl2ZXJkb24=
+member: uid=thomas.jaquet,ou=users,dc=schaffter,dc=lan
+member: uid=laura.chevalley,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-clientele-reconvilier,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-clientele-reconvilier
+description:: U2VydmljZSBjbGllbnTDqGxlIFJlY29udmlsaWVy
+member: uid=pierre.gerber,ou=users,dc=schaffter,dc=lan
+member: uid=emilie.voirol,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-rh,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-rh
+description: Ressources Humaines
+member: uid=anne.berset,ou=users,dc=schaffter,dc=lan
+member: uid=celine.monnier,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-finances,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-finances
+description: Finances & Compta
+member: uid=philippe.buhler,ou=users,dc=schaffter,dc=lan
+member: uid=sandra.rossier,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-production,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-production
+description: Production
+member: uid=michel.tschanz,ou=users,dc=schaffter,dc=lan
+member: uid=yves.schneider,ou=users,dc=schaffter,dc=lan
+member: uid=luca.ferrari,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-rd,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-rd
+description:: UmVjaGVyY2hlICYgRMOpdmVsb3BwZW1lbnQ=
+member: uid=patrick.vuilleumier,ou=users,dc=schaffter,dc=lan
+member: uid=aline.borel,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-directeurs,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-directeurs
+description: Transverse : tous les directeurs et responsables
+member: uid=laurent.schaffter,ou=users,dc=schaffter,dc=lan
+member: uid=claire.dubois,ou=users,dc=schaffter,dc=lan
+member: uid=marc.rochat,ou=users,dc=schaffter,dc=lan
+member: uid=nathalie.girard,ou=users,dc=schaffter,dc=lan
+member: uid=isabelle.perret,ou=users,dc=schaffter,dc=lan
+member: uid=thomas.jaquet,ou=users,dc=schaffter,dc=lan
+member: uid=pierre.gerber,ou=users,dc=schaffter,dc=lan
+member: uid=anne.berset,ou=users,dc=schaffter,dc=lan
+member: uid=philippe.buhler,ou=users,dc=schaffter,dc=lan
+member: uid=michel.tschanz,ou=users,dc=schaffter,dc=lan
+member: uid=yves.schneider,ou=users,dc=schaffter,dc=lan
+member: uid=patrick.vuilleumier,ou=users,dc=schaffter,dc=lan
+
+dn: cn=g-techniciens,ou=groups,dc=schaffter,dc=lan
+objectClass: groupOfNames
+cn: g-techniciens
+description: Transverse : techniciens du service informatique
+member: uid=resp.info,ou=users,dc=schaffter,dc=lan
+member: uid=kevin.morel,ou=users,dc=schaffter,dc=lan

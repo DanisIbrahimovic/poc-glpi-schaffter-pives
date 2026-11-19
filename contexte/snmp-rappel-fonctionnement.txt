@@ -1,0 +1,8 @@
+Le matériel connecté sur votre réseau local dispose d’innombrables informations (trafic sur chaque port d’un commutateur, nombre de page imprimé par une imprimante) très utiles pour la gestion d’un parc informatique. Grâce à un client SNMP présent sur chaque appareil, ces informations peuvent être  transmises en temps réel aux administrateurs. Le client SNMP fonctionne de deux manières :
+
+    Il reste en écoute sur le port UDP 161 en attente de  requête de l’administrateur
+    Il peut émettre sur le port UDP 162 des alertes, appelé trap, selon des événements préconfiguré
+
+OID
+
+Le client SNMP gère une structure arborescente normalisée appelé la MIB. Chaque nœud est définit par un numéro unique : l’OID. Par exemple l’OID .1.3.6.1.2.1.25.1.1 fait référence à la durée depuis lequel un switch Cisco est en service. La MIB se compose d’une partie commune à tous les clients SNMP et d’une partie spécifique à chaque type de matériel et de constructeur.

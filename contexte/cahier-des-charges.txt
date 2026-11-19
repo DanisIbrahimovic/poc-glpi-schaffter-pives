@@ -1,0 +1,136 @@
+PROJET POC GLPI - Schaffter Pives
+
+Contexte
+Vous venez d'être engagé au sein de la PME Schaffter Pives pour occuper la fonction de responsable informatique. Le premier grand projet auquel vous devez vous attaquer est la mise en place d'un système de gestion d'inventaire. L'entreprise n'a pas beaucoup de moyens et a une idée très arrêtée sur certains produits à utiliser.
+Vous avez 8 semaines pour mettre en place un test (POC) pour prouver la fonctionnalité du produit.
+
+==================================================
+FORMAT DU RAPPORT
+==================================================
+Format libre, rendu sur Moodle en PDF ou via un lien.
+
+Version PDF, doit contenir :
+* Un titre
+* Une table des matières
+* La documentation technique
+* Les choix techniques
+
+Version wiki, doit contenir :
+* Un lien pour y accéder (disponible depuis l'extérieur du réseau du CPNV)
+* Une page de "garde" avec toutes les connexions
+* La documentation technique
+* Les choix techniques
+
+==================================================
+DÉTAILS DU CONTENU DU RAPPORT
+==================================================
+* Rapport d'installation écrit
+   * Choix de l'OS
+   * Connexion au LDAP du LIN1 (SRV-LIN1-01)
+* Indiquer les étapes de création et les éventuels problèmes rencontrés
+* Indiquer le choix des CI
+* Indiquer les étapes des installations des agents sur les machines tierces
+* Indiquer les machines de test et leur OS (un PC Win10/11, un serveur Debian, une imprimante, etc.)
+* Indiquer les étapes de la configuration pour la découverte du réseau via SNMP
+* Indiquer les étapes pour la configuration de la gestion des tickets
+* Indiquer les étapes de création des règles et des SLA
+* Indiquer les tests effectués pour valider la gestion des tickets
+* Un système et une planification des mises à jour
+* Une conclusion et l'explication des problèmes rencontrés
+
+==================================================
+TECHNIQUE
+==================================================
+La technique sera évaluée en fin de module (semaine 8) par un POC (proof of concept). Ce POC contiendra une liste de tâches à exécuter ou afficher sur son installation.
+
+Exigences techniques
+* Libre choix de l'OS
+* GLPI
+* Connexion au LDAP du LIN1 (SRV-LIN1-01)
+* Création de la structure hiérarchique (schéma ci-dessous)
+* Création de quelques bureaux dans la structure
+* Attention à la sécurité de l'installation
+* Saisie manuelle de quelques éléments réseau (PC, imprimante, etc.)
+* Installer l'agent sur une machine Linux
+* Installer l'agent sur une machine Windows
+* SNMP
+   * Lancer l'agent en tant que service
+   * Activer les modules depuis l'interface web de GLPI
+   * Configurer les plages IP à découvrir
+   * Créer les tâches de découverte
+   * Importer les machines découvertes dans l'inventaire
+   * Créer les tâches d'exploration SNMP
+* Configuration d'un helpdesk
+   * Validation de la solution en 48h
+   * Gabarits par défaut
+   * Création des catégories de tickets
+   * Définition des SLA et règles
+
+==================================================
+OBJECTIF 1 - INSTALLATION
+==================================================
+Demande technique
+* Nom du serveur : SRV-GSI-01
+* GSI
+   * GLPI x.x
+   * Sécurisation de l'installation
+* OS
+   * Libre choix
+
+Connexion GLPI avec LDAP
+Pour cela vous devez utiliser le serveur LDAP de LIN1 (SRV-LIN1-01)
+* Installer l'extension LDAP de PHP sur SRV-GSI-01
+* Ajouter un annuaire LDAP dans GLPI sur l'interface web du SRV-GSI-01
+
+Rapport
+Indiquez dans un rapport les étapes de l'installation et les éventuels problèmes rencontrés. Dès l'installation terminée, procédez à une sauvegarde de la base de données et des documents liés.
+* Choix de l'OS
+* Mise en place d'une sécurité
+* Déroulement de la connexion du LDAP
+
+Note : le LDAP de SRV-LIN1-01 n'existe plus, il faut recréer SRV-LIN1-01 avec un annuaire LDAP.
+
+==================================================
+OBJECTIF 2 - ENTITÉS
+==================================================
+Organisation par entités et par lieux
+
+Les entités sont des sous-ensembles de la structure de GLPI. Elles permettent d'organiser les CI (Configuration Item / élément de configuration : selon ITIL, les CI comprennent habituellement les services TI, le matériel, les logiciels, les immeubles, les personnes et la documentation des processus et les SLA) selon une structure hiérarchique. Cette structure permet également d'attribuer les droits aux utilisateurs en limitant la visibilité de certains ensembles de l'arborescence. Les entités peuvent représenter une catégorisation géographique et/ou les différents départements d'une entreprise.
+
+Le lieu est une autre option importante permettant de placer géographiquement les CI. Sans cela, il est impossible, dans GLPI, de rattacher par exemple un ordinateur à un switch. La localisation est essentielle dans un inventaire pour permettre aux techniciens d'intervenir sur du matériel.
+
+Pour l'inventaire de l'entreprise Schaffter Pives, il est demandé dans le cahier des charges que l'organisation de l'inventaire soit faite PAR DÉPARTEMENT. Ainsi, un chef de département aura une visibilité complète sur les actifs acquis et financés par le budget de son département.
+
+Demande technique
+* Création de la structure hiérarchique (schéma ci-dessous)
+* Création de quelques bureaux dans la structure
+
+Rapport
+* Indiquer les étapes de création et les éventuels problèmes rencontrés
+* Indiquer le choix des CI
+
+==================================================
+SCHÉMA DE LA STRUCTURE HIÉRARCHIQUE (confirmé)
+==================================================
+C'est l'organigramme du projet (fichier "Sans titre1.png").
+
+Schaffter Pives - Production industrielle de pives de qualité
+PDG
+└── Comité de Direction
+    ├── Marketing (Directeur) : 5 employés, 5 ordinateurs (Apple), 1 imprimante MFP
+    ├── Exploitation (Directeur)
+    │   ├── Informatique (Responsable)
+    │   └── Facilities (Responsable) : 5 employés, 2 ordinateurs (PC), 1 imprimante MFP
+    ├── Service clientèle (Directeur)
+    │   ├── Responsable clientèle d'Yverdon : 5 vendeurs, 5 SAV, 10 ordinateurs (laptop), 2 imprimantes MFP
+    │   └── Responsable clientèle de Reconvilier : 5 vendeurs, 5 SAV, 10 ordinateurs (laptop), 2 imprimantes MFP
+    ├── Ressources Humaines (Directeur) : 2 employées, 2 ordinateurs (PC), 1 imprimante MFP
+    ├── Finances & Compta (Directeur) : 5 employées, 5 ordinateurs (PC), 3 imprimantes MFP
+    ├── Production (Directeur)
+    │   └── Responsable de production Reconvilier : 250 employés, 55 ordinateurs (PC), 5 imprimantes MFP, 1 étiqueteuse
+    └── Recherches et Développement (Directeur) : 20 employés, 30 ordinateurs (PC), 3 imprimantes MFP, 2 étiqueteuses
+
+Sites (fichier "Sans titre.png") :
+- Lausanne : Direction, RH, Infrastructure et service informatique, Finance et comptabilité
+- Reconvilier : Production, Service client
+- Yverdon-les-Bains : R&D, Service client

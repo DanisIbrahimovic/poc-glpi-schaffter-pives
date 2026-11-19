@@ -1,0 +1,8 @@
+# Généré par ldap/gen-ldif.py - ne pas modifier à la main
+
+dn: cn=glpi-bind,ou=services,dc=schaffter,dc=lan
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: glpi-bind
+description: Compte de service GLPI (lecture seule ou=users et ou=groups)
+userPassword: {SSHA}remplace-par-rebuild-ldap.sh

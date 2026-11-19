@@ -1,0 +1,8 @@
+# Chargement des modules memberof (attribut memberOf calculé) et refint (intégrité référentielle)
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: memberof
+-
+add: olcModuleLoad
+olcModuleLoad: refint

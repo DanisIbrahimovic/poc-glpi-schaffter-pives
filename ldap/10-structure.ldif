@@ -1,0 +1,16 @@
+# Généré par ldap/gen-ldif.py - ne pas modifier à la main
+
+dn: ou=users,dc=schaffter,dc=lan
+objectClass: organizationalUnit
+ou: users
+description: Comptes des collaborateurs
+
+dn: ou=groups,dc=schaffter,dc=lan
+objectClass: organizationalUnit
+ou: groups
+description:: R3JvdXBlcyAoZMOpcGFydGVtZW50cyBldCB0cmFuc3ZlcnNlcyk=
+
+dn: ou=services,dc=schaffter,dc=lan
+objectClass: organizationalUnit
+ou: services
+description: Comptes de service applicatifs

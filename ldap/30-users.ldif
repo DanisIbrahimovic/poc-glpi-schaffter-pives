@@ -1,0 +1,313 @@
+# Généré par ldap/gen-ldif.py - ne pas modifier à la main
+
+dn: uid=laurent.schaffter,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: laurent.schaffter
+cn: Laurent Schaffter
+givenName: Laurent
+sn: Schaffter
+displayName: Laurent Schaffter
+mail: laurent.schaffter@schaffter.lan
+telephoneNumber: +41 21 555 01 01
+title: PDG
+departmentNumber: Direction
+o: Schaffter Pives
+
+dn: uid=sophie.meyer,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: sophie.meyer
+cn: Sophie Meyer
+givenName: Sophie
+sn: Meyer
+displayName: Sophie Meyer
+mail: sophie.meyer@schaffter.lan
+telephoneNumber: +41 21 555 01 02
+title: Assistante de direction
+departmentNumber: Direction
+o: Schaffter Pives
+
+dn: uid=claire.dubois,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: claire.dubois
+cn: Claire Dubois
+givenName: Claire
+sn: Dubois
+displayName: Claire Dubois
+mail: claire.dubois@schaffter.lan
+telephoneNumber: +41 21 555 01 10
+title: Directrice Marketing
+departmentNumber: Marketing
+o: Schaffter Pives
+
+dn: uid=julien.favre,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: julien.favre
+cn: Julien Favre
+givenName: Julien
+sn: Favre
+displayName: Julien Favre
+mail: julien.favre@schaffter.lan
+telephoneNumber: +41 21 555 01 11
+title:: Q2hhcmfDqSBkZSBjb21tdW5pY2F0aW9u
+departmentNumber: Marketing
+o: Schaffter Pives
+
+dn: uid=marc.rochat,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: marc.rochat
+cn: Marc Rochat
+givenName: Marc
+sn: Rochat
+displayName: Marc Rochat
+mail: marc.rochat@schaffter.lan
+telephoneNumber: +41 21 555 01 20
+title: Directeur Exploitation
+departmentNumber: Exploitation
+o: Schaffter Pives
+
+dn: uid=resp.info,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: resp.info
+cn: Danis Ibrahimovic
+givenName: Danis
+sn: Ibrahimovic
+displayName: Danis Ibrahimovic
+mail: resp.info@schaffter.lan
+telephoneNumber: +41 21 555 01 21
+title: Responsable informatique
+departmentNumber: Informatique
+o: Schaffter Pives
+
+dn: uid=kevin.morel,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: kevin.morel
+cn: Kevin Morel
+givenName: Kevin
+sn: Morel
+displayName: Kevin Morel
+mail: kevin.morel@schaffter.lan
+telephoneNumber: +41 21 555 01 22
+title: Technicien informatique (helpdesk)
+departmentNumber: Informatique
+o: Schaffter Pives
+
+dn: uid=nicolas.jeanneret,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: nicolas.jeanneret
+cn: Nicolas Jeanneret
+givenName: Nicolas
+sn: Jeanneret
+displayName: Nicolas Jeanneret
+mail: nicolas.jeanneret@schaffter.lan
+telephoneNumber: +41 21 555 01 23
+title:: QWRtaW5pc3RyYXRldXIgc3lzdMOobWVz
+departmentNumber: Informatique
+o: Schaffter Pives
+
+dn: uid=nathalie.girard,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: nathalie.girard
+cn: Nathalie Girard
+givenName: Nathalie
+sn: Girard
+displayName: Nathalie Girard
+mail: nathalie.girard@schaffter.lan
+telephoneNumber: +41 21 555 01 30
+title: Responsable Facilities
+departmentNumber: Facilities
+o: Schaffter Pives
+
+dn: uid=david.bonvin,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: david.bonvin
+cn: David Bonvin
+givenName: David
+sn: Bonvin
+displayName: David Bonvin
+mail: david.bonvin@schaffter.lan
+telephoneNumber: +41 21 555 01 31
+title: Collaborateur Facilities
+departmentNumber: Facilities
+o: Schaffter Pives
+
+dn: uid=isabelle.perret,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: isabelle.perret
+cn: Isabelle Perret
+givenName: Isabelle
+sn: Perret
+displayName: Isabelle Perret
+mail: isabelle.perret@schaffter.lan
+telephoneNumber: +41 21 555 01 40
+title:: RGlyZWN0cmljZSBTZXJ2aWNlIGNsaWVudMOobGU=
+departmentNumber:: U2VydmljZSBjbGllbnTDqGxl
+o: Schaffter Pives
+
+dn: uid=thomas.jaquet,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: thomas.jaquet
+cn: Thomas Jaquet
+givenName: Thomas
+sn: Jaquet
+displayName: Thomas Jaquet
+mail: thomas.jaquet@schaffter.lan
+telephoneNumber: +41 24 555 03 40
+title:: UmVzcG9uc2FibGUgY2xpZW50w6hsZSBZdmVyZG9u
+departmentNumber:: Q2xpZW50w6hsZSBZdmVyZG9u
+o: Schaffter Pives
+
+dn: uid=laura.chevalley,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: laura.chevalley
+cn: Laura Chevalley
+givenName: Laura
+sn: Chevalley
+displayName: Laura Chevalley
+mail: laura.chevalley@schaffter.lan
+telephoneNumber: +41 24 555 03 41
+title: Vendeuse
+departmentNumber:: Q2xpZW50w6hsZSBZdmVyZG9u
+o: Schaffter Pives
+
+dn: uid=pierre.gerber,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: pierre.gerber
+cn: Pierre Gerber
+givenName: Pierre
+sn: Gerber
+displayName: Pierre Gerber
+mail: pierre.gerber@schaffter.lan
+telephoneNumber: +41 32 555 02 40
+title:: UmVzcG9uc2FibGUgY2xpZW50w6hsZSBSZWNvbnZpbGllcg==
+departmentNumber:: Q2xpZW50w6hsZSBSZWNvbnZpbGllcg==
+o: Schaffter Pives
+
+dn: uid=emilie.voirol,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: emilie.voirol
+cn: Emilie Voirol
+givenName: Emilie
+sn: Voirol
+displayName: Emilie Voirol
+mail: emilie.voirol@schaffter.lan
+telephoneNumber: +41 32 555 02 41
+title: Technicienne SAV
+departmentNumber:: Q2xpZW50w6hsZSBSZWNvbnZpbGllcg==
+o: Schaffter Pives
+
+dn: uid=anne.berset,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: anne.berset
+cn: Anne Berset
+givenName: Anne
+sn: Berset
+displayName: Anne Berset
+mail: anne.berset@schaffter.lan
+telephoneNumber: +41 21 555 01 50
+title: Directrice Ressources Humaines
+departmentNumber: Ressources Humaines
+o: Schaffter Pives
+
+dn: uid=celine.monnier,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: celine.monnier
+cn:: Q8OpbGluZSBNb25uaWVy
+givenName:: Q8OpbGluZQ==
+sn: Monnier
+displayName:: Q8OpbGluZSBNb25uaWVy
+mail: celine.monnier@schaffter.lan
+telephoneNumber: +41 21 555 01 51
+title: Gestionnaire RH
+departmentNumber: Ressources Humaines
+o: Schaffter Pives
+
+dn: uid=philippe.buhler,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: philippe.buhler
+cn:: UGhpbGlwcGUgQsO8aGxlcg==
+givenName: Philippe
+sn:: QsO8aGxlcg==
+displayName:: UGhpbGlwcGUgQsO8aGxlcg==
+mail: philippe.buhler@schaffter.lan
+telephoneNumber: +41 21 555 01 60
+title: Directeur Finances & Compta
+departmentNumber: Finances & Compta
+o: Schaffter Pives
+
+dn: uid=sandra.rossier,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: sandra.rossier
+cn: Sandra Rossier
+givenName: Sandra
+sn: Rossier
+displayName: Sandra Rossier
+mail: sandra.rossier@schaffter.lan
+telephoneNumber: +41 21 555 01 61
+title: Comptable
+departmentNumber: Finances & Compta
+o: Schaffter Pives
+
+dn: uid=michel.tschanz,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: michel.tschanz
+cn: Michel Tschanz
+givenName: Michel
+sn: Tschanz
+displayName: Michel Tschanz
+mail: michel.tschanz@schaffter.lan
+telephoneNumber: +41 32 555 02 10
+title: Directeur Production
+departmentNumber: Production
+o: Schaffter Pives
+
+dn: uid=yves.schneider,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: yves.schneider
+cn: Yves Schneider
+givenName: Yves
+sn: Schneider
+displayName: Yves Schneider
+mail: yves.schneider@schaffter.lan
+telephoneNumber: +41 32 555 02 11
+title: Responsable de production Reconvilier
+departmentNumber: Production
+o: Schaffter Pives
+
+dn: uid=luca.ferrari,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: luca.ferrari
+cn: Luca Ferrari
+givenName: Luca
+sn: Ferrari
+displayName: Luca Ferrari
+mail: luca.ferrari@schaffter.lan
+telephoneNumber: +41 32 555 02 12
+title:: T3DDqXJhdGV1ciBkZSBwcm9kdWN0aW9u
+departmentNumber: Production
+o: Schaffter Pives
+
+dn: uid=patrick.vuilleumier,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: patrick.vuilleumier
+cn: Patrick Vuilleumier
+givenName: Patrick
+sn: Vuilleumier
+displayName: Patrick Vuilleumier
+mail: patrick.vuilleumier@schaffter.lan
+telephoneNumber: +41 24 555 03 10
+title: Directeur R&D
+departmentNumber:: UmVjaGVyY2hlICYgRMOpdmVsb3BwZW1lbnQ=
+o: Schaffter Pives
+
+dn: uid=aline.borel,ou=users,dc=schaffter,dc=lan
+objectClass: inetOrgPerson
+uid: aline.borel
+cn: Aline Borel
+givenName: Aline
+sn: Borel
+displayName: Aline Borel
+mail: aline.borel@schaffter.lan
+telephoneNumber: +41 24 555 03 11
+title:: SW5nw6luaWV1cmUgUiZE
+departmentNumber:: UmVjaGVyY2hlICYgRMOpdmVsb3BwZW1lbnQ=
+o: Schaffter Pives

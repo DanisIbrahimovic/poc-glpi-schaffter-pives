@@ -1,0 +1,16 @@
+Introduction :
+
+La solution que vous avez mise en place permet de peupler et de maintenir à jour votre inventaire. Actuellement vous ne pouvez pas collecter automatiquement les informations de votre réseau, vous êtes donc obligé à saisir manuellement dans l’inventaire les éléments où l’installation d’un agent est impossible (imprimantes, switch, routeur, point d’accès, etc.).
+Demande technique
+
+    Saisie manuelle de quelques éléments réseaux (PC, imprimante, etc...)
+    Installer l’agent GLPI sur une machine Linux
+    Installer l’agent GLPI sur une machine windows
+
+Rapport
+
+Indiquez dans votre rapport les étapes de l'activation des agents.
+
+Indiquez les étapes des installations des agents sur les machines tiers.
+
+Indiquez vos machines testes et leurs OS.

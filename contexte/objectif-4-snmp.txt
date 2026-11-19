@@ -1,0 +1,17 @@
+Introduction :
+
+Après avoir utilisé un agent installé, il est possible d’activer le module de découverte du réseau et l’inventaire via SNMP directement dans GLPI ou par des plug-in 
+Demande technique
+
+    Lancer l’agent en tant que service
+    Activer les modules depuis l’interface Web de GLPI
+    Configurer les plages IP à découvrir
+    Créer les tâches de découverte
+    Importer les machines découvertes dans l’inventaire
+    Créer les tâches d’exploration SNMP
+
+Rapport
+
+Indiquez dans votre rapport les étapes de la configuration de l'agent pour la découverte du réseau via SNMP.
+
+Indiquez vos machine testes et leur OS (Un PC Win10, un serveur Debian, une imprimante, etc.....)

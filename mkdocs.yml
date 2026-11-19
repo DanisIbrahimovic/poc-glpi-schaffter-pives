@@ -1,0 +1,38 @@
+site_name: POC GLPI – Schaffter Pives
+site_description: Preuve de concept GLPI 12 (module GSI, CPNV) – installation, LDAP, inventaire, SNMP, helpdesk
+site_author: Danis Ibrahimovic
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.integrate
+    - search.highlight
+  palette:
+    primary: indigo
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+nav:
+  - Accueil – connexions: index.md
+  - Contexte et objectifs: 01-contexte.md
+  - Architecture: 02-architecture.md
+  - Choix techniques: 03-choix-techniques.md
+  - Installation: 04-installation.md
+  - Sécurité: 05-securite.md
+  - Connexion LDAP et habilitations: 06-ldap.md
+  - Entités, lieux, bureaux: 07-structure.md
+  - Saisie manuelle des CI: 08-saisie-ci.md
+  - Agents Linux et Windows: 09-agents.md
+  - Découverte et inventaire SNMP: 10-snmp.md
+  - Helpdesk: 11-helpdesk.md
+  - Tests du helpdesk: 12-tests.md
+  - Mises à jour et sauvegardes: 13-maintenance.md
+  - Problèmes rencontrés: 14-problemes.md
+  - Conclusion: 15-conclusion.md

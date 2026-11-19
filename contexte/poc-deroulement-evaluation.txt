@@ -1,0 +1,95 @@
+A documenter avant le POC:
+
+    OS utilisé pour le POC
+    User et password du compte LINUX + IP du serveur
+    User et password des comptes GLPI
+        Admin
+    User et password des comptes LDAP
+        User1 lambda mais pas de la production (sans droit spécifique)
+        User2 lambda de la production (sans droit spécifique)
+        informaticien (non helpdesker)
+        Helpdesker
+        Un responsable
+    Adresse de connexion à l'interface Web de GLPI
+
+Console
+
+    Connexion en ssh sur le serveur avec l'IP et le mdp user
+
+Interface Web GLPI
+
+Tentative de connexion (ces connexions ne doivent pas fonctionner):
+USER 	PASS
+glpi 	glpi
+tech 	tech
+normal 	normal
+post-only 	postonly
+
+Connexion avec le user et password admin
+
+    Vérifier que l'interface n'indique pas une erreur de sécurité.
+    Vérifier le lien entre GLPI et le LDAP
+
+Agent GLPI
+
+>Rentrer dans Agent GLPI
+
+    Vérifier qu'il y ait bien 2 agents (un windows, un linux)
+    Pour les 2 agents, cliquer sur nom de l'inventaire :
+        Remonter les 2 agents et vérifier qu'ils remontent
+
+>tâche
+
+    Vérifier qu'il y ait bien une tâche pour remonter les données SMTP
+    Qu'elle ait une cible (plage IP)
+    Vérifier qu'elle ait un agent
+    Vérifier qu'elle a remonté des données.
+
+>tâche exploration
+
+    Vérifier qu'elle fasse des découvertes
+
+Gestion des tickets
+
+Connecter vous comme un user1:
+
+    Vérifier qu'il n'ait accès qu'à la création de ticket
+    Crée un ticket (demande)
+        Vérifier qu'on ne voit pas les catégories
+            "Assistance informatique pour la production"
+            "Maintenance des serveurs"
+        Vérifier que les champs, catégorie, titre et description sont bien obligatoire.
+        Demander l'accès à un programme
+        Utiliser la catégorie "Gestion des accès informatiques"
+
+Connecter vous comme user2:
+
+    Crée un ticket (incident)
+        Utiliser la catégorie "Assistance informatique pour la production"
+
+Connecter vous comme informaticien:
+
+    Crée un ticket (incident)
+        Utiliser la catégorie "Maintenance des serveurs"
+
+Connecter vous comme responsable:
+
+    Vérifier que dans votre page d’accueil il y ait bien la demande d'accès (gestion des accès informatique)
+        Valider l'accès
+
+Connecter vous comme helpdesker:
+
+    Les 3 tickets sont bien dans votre liste de ticket
+        Pour le ticket de la production
+            Vérifier que la priorité est bien au maximum
+            Résoudre le ticket
+        Pour le ticket de la gestion des accès informatiques
+            Résoudre le ticket
+
+Connecter vous en admin
+
+    >Calendriers>Configuration à intitulés
+        Vérifier qu'il existe bien les périodes de fermeture suivante :
+            Pâques
+            Noël
+            Nouvel-an

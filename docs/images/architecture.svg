@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <!-- Internet / hôte -->
+  <rect x="330" y="15" width="240" height="50" rx="8" fill="#eef2f7" stroke="#5b6b82"/>
+  <text x="450" y="37" text-anchor="middle" font-weight="bold">Internet (paquets, GitHub)</text>
+  <text x="450" y="55" text-anchor="middle" fill="#444">via le poste hôte Windows 11</text>
+  <line x1="450" y1="65" x2="450" y2="100" stroke="#5b6b82" stroke-width="2"/>
+  <rect x="300" y="100" width="300" height="56" rx="8" fill="#fff7e6" stroke="#c98a00"/>
+  <text x="450" y="122" text-anchor="middle" font-weight="bold">VMware Workstation 17.6 – VMnet8 (NAT)</text>
+  <text x="450" y="141" text-anchor="middle">RT-LAB-NAT-01 10.10.10.2 (passerelle + DNS) · hôte 10.10.10.1</text>
+  <line x1="450" y1="156" x2="450" y2="200" stroke="#5b6b82" stroke-width="2"/>
+  <!-- bus -->
+  <line x1="70" y1="200" x2="830" y2="200" stroke="#1f4e79" stroke-width="4"/>
+  <text x="835" y="195" text-anchor="end" fill="#1f4e79" font-weight="bold">10.10.10.0/24 – schaffter.lan</text>
+  <!-- machines -->
+  <g>
+    <line x1="140" y1="200" x2="140" y2="240" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="40" y="240" width="200" height="110" rx="8" fill="#e8f1fb" stroke="#1f4e79"/>
+    <text x="140" y="262" text-anchor="middle" font-weight="bold">SRV-LIN1-01</text>
+    <text x="140" y="280" text-anchor="middle">10.10.10.11 · Debian 13</text>
+    <text x="140" y="298" text-anchor="middle">OpenLDAP (slapd 2.6)</text>
+    <text x="140" y="316" text-anchor="middle">dc=schaffter,dc=lan</text>
+    <text x="140" y="334" text-anchor="middle">389 + StartTLS</text>
+  </g>
+  <g>
+    <line x1="360" y1="200" x2="360" y2="240" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="255" y="240" width="210" height="130" rx="8" fill="#e6f4ea" stroke="#2e7d32"/>
+    <text x="360" y="262" text-anchor="middle" font-weight="bold">SRV-GSI-01</text>
+    <text x="360" y="280" text-anchor="middle">10.10.10.20 · Debian 13</text>
+    <text x="360" y="298" text-anchor="middle">Apache + PHP-FPM 8.4 + MariaDB</text>
+    <text x="360" y="316" text-anchor="middle">GLPI 12.0.2 · GLPI Inventory 1.7.0</text>
+    <text x="360" y="334" text-anchor="middle">GLPI Agent (scan SNMP)</text>
+    <text x="360" y="352" text-anchor="middle">HTTPS 443</text>
+  </g>
+  <g>
+    <line x1="575" y1="200" x2="575" y2="240" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="480" y="240" width="190" height="80" rx="8" fill="#f3f3f3" stroke="#555"/>
+    <text x="575" y="262" text-anchor="middle" font-weight="bold">deb-client-01</text>
+    <text x="575" y="280" text-anchor="middle">10.10.10.31 · Debian 13</text>
+    <text x="575" y="298" text-anchor="middle">GLPI Agent – TAG Production</text>
+  </g>
+  <g>
+    <line x1="770" y1="200" x2="770" y2="240" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="685" y="240" width="190" height="80" rx="8" fill="#f3f3f3" stroke="#555"/>
+    <text x="780" y="262" text-anchor="middle" font-weight="bold">win-client-01</text>
+    <text x="780" y="280" text-anchor="middle">10.10.10.41 · Windows 11 Pro</text>
+    <text x="780" y="298" text-anchor="middle">GLPI Agent – TAG Finances</text>
+  </g>
+  <g>
+    <line x1="680" y1="200" x2="680" y2="230" stroke="#1f4e79" stroke-width="2"/>
+    <line x1="680" y1="230" x2="680" y2="340" stroke="#1f4e79" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="560" y="340" width="230" height="80" rx="8" fill="#fdecea" stroke="#c62828"/>
+    <text x="675" y="362" text-anchor="middle" font-weight="bold">snmp-printer-01</text>
+    <text x="675" y="380" text-anchor="middle">10.10.10.51 · Debian 13 + snmpsim</text>
+    <text x="675" y="398" text-anchor="middle">« PRN-RCV-PROD-01 » Brother HL-5370DW</text>
+  </g>
+  <!-- flux -->
+  <text x="40" y="400" fill="#2e7d32">→ Agents : inventaire HTTPS + authentification vers SRV-GSI-01</text>
+  <text x="40" y="420" fill="#1f4e79">→ GLPI : bind LDAP StartTLS vers SRV-LIN1-01 (compte glpi-bind en lecture seule)</text>
+  <text x="40" y="440" fill="#c62828">→ Agent de SRV-GSI-01 : découverte / inventaire SNMP v2c (UDP 161) de 10.10.10.1-254</text>
+</svg>

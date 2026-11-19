@@ -1,0 +1,14 @@
+# StartTLS : certificat signé par la CA du labo (infra/pki), TLS 1.2 minimum
+dn: cn=config
+changetype: modify
+replace: olcTLSCACertificateFile
+olcTLSCACertificateFile: /etc/ldap/tls/ca.crt
+-
+replace: olcTLSCertificateFile
+olcTLSCertificateFile: /etc/ldap/tls/srv-lin1-01.crt
+-
+replace: olcTLSCertificateKeyFile
+olcTLSCertificateKeyFile: /etc/ldap/tls/srv-lin1-01.key
+-
+replace: olcTLSProtocolMin
+olcTLSProtocolMin: 3.3
