@@ -212,3 +212,8 @@ Format : date/heure – ce qui a été fait – problèmes (message exact, cause
 - Wiki MkDocs Material (`mkdocs build --strict` sans erreur) ; page d'accueil = page de garde avec toutes les connexions **sans mot de passe**. Communauté SNMP masquée sur la capture `snmp-04a` ; mot de passe commun retiré du journal et des scripts (lu dans `secrets.json`).
 - Contrôle avant publication : chaque valeur de `secrets.json` recherchée dans les 223 fichiers suivis par Git → aucune fuite ; `secrets/`, `iso/`, `rendu/` (PDF avec annexe), `site/` exclus.
 - `GUIDE-POC.md` (antisèche semaine 8) et `CHECKLIST.md` (cahier des charges ligne par ligne).
+
+### Répétition générale (03.12.2026)
+- `glpi/tests/repetition-poc.py` rejoue tout `poc-deroulement-evaluation.txt` (interface web via Playwright + contrôles par l'API) : console, comptes par défaut, admin, test LDAP, 2 agents (« Demander un inventaire » → nouveau contact), tâches SNMP / découverte (cible, acteur, exécutions), scénario des 3 tickets, validation, résolution, périodes de fermeture. Les tickets de répétition sont purgés à la fin.
+- Résultat : **40 / 40 contrôles OK** après correction de 3 faux négatifs du script (message d'échec de connexion, bannière « données de démonstration » masquée mais présente dans le HTML, mauvais onglet LDAP).
+- Remarque pour le jour J : l'accueil admin affiche 6 tickets dont 5 « en retard » (tickets de test du 19.11) → les supprimer avant l'évaluation si on veut un tableau de bord propre.

@@ -11,8 +11,9 @@ Mots de passe : `secrets/CONNEXIONS-PRIVE.md` (et annexe du PDF). URL : <https:/
    systemctl is-active apache2 mariadb php8.4-fpm glpi-agent cron
    ssh -i ~/.ssh/poc-glpi_ed25519 danis@10.10.10.11 systemctl is-active slapd
    ```
-3. Forcer un inventaire sur les clients pour avoir un « dernier contact » récent (voir plus bas).
-4. Supprimer les tickets de test si on veut une liste vide (*Assistance > Tickets* → tout cocher → *Actions > Supprimer définitivement*), ou les garder comme exemples.
+3. Répétition automatique de tout le déroulé : `python -I glpi/tests/repetition-poc.py` (40 contrôles OK/ÉCHEC, tickets de répétition purgés à la fin, captures + `bilan.md` dans `rendu/repetition-<date>/`). Dernier passage : 03.12.2026, 40/40.
+4. Forcer un inventaire sur les clients pour avoir un « dernier contact » récent (voir plus bas).
+5. Supprimer les tickets de test si on veut une liste vide (*Assistance > Tickets* → tout cocher → *Actions > Supprimer définitivement*), ou les garder comme exemples.
 
 ## Déroulé de l'évaluation (contexte/poc-deroulement-evaluation.txt)
 
