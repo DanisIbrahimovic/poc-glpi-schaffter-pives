@@ -1,7 +1,7 @@
 # POC GLPI – Schaffter Pives
 
 **Module GSI – CPNV, ES Ingénierie des systèmes**
-Danis Ibrahimovic et *binôme (à compléter)* – novembre 2026
+Danis Ibrahimovic – novembre 2026
 
 Ce wiki documente la preuve de concept (POC) d'un système de gestion de parc et de helpdesk **GLPI 12.0.2** pour la PME fictive *Schaffter Pives* : installation sécurisée, annuaire LDAP, entités par département, inventaire par agents et par SNMP, helpdesk avec SLA et règles. Le même contenu est rendu en PDF sur Moodle.
 

@@ -327,7 +327,7 @@ Pas de serveur mail dans le labo : les notifications email sont configurées mai
 Le rapport est écrit en **Markdown, en français**, dans `docs/`, rédigé **au fur et à mesure** et pas à la fin. Un seul contenu sert pour les deux formats.
 
 ### Contenu (dans cet ordre)
-1. Page de titre (titre, Danis + binôme (*à compléter*), module GSI, CPNV, date)
+1. Page de titre (titre, Danis (travail individuel), module GSI, CPNV, date)
 2. Table des matières
 3. Contexte et objectifs
 4. Architecture (schéma réseau des VM + tableau des machines de test et de leur OS)

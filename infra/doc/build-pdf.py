@@ -80,7 +80,7 @@ def main():
 <p style="font-size:12pt;color:#555">CPNV – ES Ingénierie des systèmes – Module GSI</p>
 <h1 class="t">POC GLPI</h1><p style="font-size:20pt;color:#1f3a68"><b>Schaffter Pives</b></p>
 <p>Gestion de parc, inventaire et helpdesk avec GLPI 12.0.2</p><br>
-<p>Danis Ibrahimovic et <i>binôme (à compléter)</i></p>
+<p>Danis Ibrahimovic</p>
 <p>{today}</p>
 <p style="margin-top:3em;font-size:10pt;color:#555">Wiki : https://danisibrahimovic.github.io/poc-glpi-schaffter-pives/</p>
 </div>"""

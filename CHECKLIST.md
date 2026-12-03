@@ -68,5 +68,4 @@ Rapport : `rendu/Rapport-POC-GLPI-Schaffter-Pives.pdf` (chapitres = n° du wiki)
 | Périodes de fermeture Pâques, Noël, Nouvel-an | ✅ | ch. 11 |
 
 ## Reste à faire de mon côté
-- Compléter le nom du binôme (page de titre : `infra/doc/build-pdf.py`, wiki : `docs/index.md`) puis régénérer le PDF.
 - Relire le rapport.
