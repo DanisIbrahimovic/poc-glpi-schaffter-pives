@@ -1,0 +1,989 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Preuve de concept GLPI 12 (module GSI, CPNV) – installation, LDAP, inventaire, SNMP, helpdesk">
+      
+      
+        <meta name="author" content="Danis Ibrahimovic">
+      
+      
+      
+        <link rel="prev" href="../02-architecture/">
+      
+      
+        <link rel="next" href="../04-installation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Choix techniques - POC GLPI – Schaffter Pives</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#choix-techniques" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="POC GLPI – Schaffter Pives" class="md-header__button md-logo" aria-label="POC GLPI – Schaffter Pives" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            POC GLPI – Schaffter Pives
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Choix techniques
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="POC GLPI – Schaffter Pives" class="md-nav__button md-logo" aria-label="POC GLPI – Schaffter Pives" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    POC GLPI – Schaffter Pives
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil – connexions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-contexte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contexte et objectifs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choix techniques
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choix techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choix-de-los-debian-13-trixie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choix de l'OS : Debian 13 « trixie »
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-de-glpi-et-du-plugin-dinventaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version de GLPI et du plugin d'inventaire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openldap-et-recreation-de-lin1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenLDAP et recréation de LIN1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entites-ou-lieux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entités ou lieux ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choix-des-ci-elements-de-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choix des CI (éléments de configuration)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convention-de-nommage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convention de nommage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snmp-imprimante-simulee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SNMP : imprimante simulée
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-securite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sécurité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-ldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connexion LDAP et habilitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entités, lieux, bureaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-saisie-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saisie manuelle des CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents Linux et Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-snmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Découverte et inventaire SNMP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-helpdesk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helpdesk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tests du helpdesk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mises à jour et sauvegardes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-problemes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problèmes rencontrés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="choix-techniques">Choix techniques<a class="headerlink" href="#choix-techniques" title="Permanent link">&para;</a></h1>
+<h2 id="choix-de-los-debian-13-trixie">Choix de l'OS : Debian 13 « trixie »<a class="headerlink" href="#choix-de-los-debian-13-trixie" title="Permanent link">&para;</a></h2>
+<p>Le cahier des charges laisse le libre choix de l'OS. Les serveurs (SRV-GSI-01, SRV-LIN1-01) et les machines Linux du labo tournent sous <strong>Debian GNU/Linux 13.7</strong>, sans interface graphique :</p>
+<ul>
+<li><strong>Stable et libre</strong> : version <em>stable</em> actuelle de Debian (publiée en août 2025, maintenue ~5 ans avec mises à jour de sécurité), sans licence, conforme aux moyens limités de l'entreprise.</li>
+<li><strong>Compatibilité GLPI</strong> : Debian 13 fournit <strong>PHP 8.4</strong>, dans la plage supportée par GLPI 12.0.2 (PHP 8.3 à 8.5), avec toutes les extensions nécessaires dans les dépôts officiels (dont <code>php8.4-ldap</code>), <strong>MariaDB 11.8</strong> et <strong>Apache 2.4</strong>.</li>
+<li><strong>Annuaire</strong> : OpenLDAP 2.6 (<code>slapd</code>) est packagé et maintenu par Debian, avec l'overlay <em>memberOf</em> nécessaire à GLPI.</li>
+<li><strong>Sécurité et maintenance</strong> : <code>unattended-upgrades</code> applique automatiquement les correctifs de sécurité ; installation minimale (surface d'attaque réduite).</li>
+<li><strong>Automatisation</strong> : l'installateur Debian se pilote entièrement par <em>preseed</em>, ce qui rend le labo reproductible.</li>
+<li>La Debian 12 présente au départ (oldstable) n'a pas été retenue : PHP 8.2 serait hors de la plage de GLPI 12.</li>
+</ul>
+<p>Poste de test Windows : <strong>Windows 11 Professionnel 23H2</strong> (ISO disponible). La VM n'ayant pas de TPM virtuel (VMware impose de chiffrer la VM pour en ajouter un), les contrôles TPM/Secure Boot de l'installation sont contournés (clés <code>LabConfig</code>), acceptable pour un poste de test.</p>
+<h2 id="version-de-glpi-et-du-plugin-dinventaire">Version de GLPI et du plugin d'inventaire<a class="headerlink" href="#version-de-glpi-et-du-plugin-dinventaire" title="Permanent link">&para;</a></h2>
+<p>La découverte réseau et l'inventaire SNMP passent par le plugin <strong>GLPI Inventory</strong> (successeur de FusionInventory). Règle retenue : la version de GLPI la plus récente officiellement compatible avec la dernière version du plugin (vérifié sur les pages <em>releases</em> GitHub le 19.11.2026).</p>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Version</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLPI Inventory (plugin)</td>
+<td><strong>1.7.0</strong> (06.10.2026)</td>
+<td>Dernière version ; <code>setup.php</code> : GLPI ≥ 12.0.0 et &lt; 12.0.99</td>
+</tr>
+<tr>
+<td>GLPI</td>
+<td><strong>12.0.2</strong> (12.11.2026)</td>
+<td>Dernière version publiée, dans la plage du plugin</td>
+</tr>
+<tr>
+<td>GLPI Agent</td>
+<td><strong>1.21</strong> (08.10.2026)</td>
+<td>Dernière version, même protocole que le serveur</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.4 (Debian 13)</td>
+<td>GLPI 12.0.2 : PHP min 8.3, max 8.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="openldap-et-recreation-de-lin1">OpenLDAP et recréation de LIN1<a class="headerlink" href="#openldap-et-recreation-de-lin1" title="Permanent link">&para;</a></h2>
+<p>Le serveur LDAP de LIN1 (SRV-LIN1-01) n'existe plus. Il a été <strong>recréé</strong> sous le même nom avec <strong>OpenLDAP</strong> : solution libre, standard, que GLPI supporte nativement et que l'énoncé désigne (« serveur LDAP de LIN1 »). Base <code>dc=schaffter,dc=lan</code>, un groupe <code>groupOfNames</code> par département + deux groupes transverses (<code>g-directeurs</code>, <code>g-techniciens</code>), overlay <em>memberOf</em> pour que GLPI lise les groupes de chaque utilisateur, StartTLS obligatoire, compte de service <code>glpi-bind</code> en lecture seule. Tout est décrit en fichiers LDIF versionnés (<code>ldap/</code>) et l'annuaire se reconstruit par un script.</p>
+<h2 id="entites-ou-lieux">Entités ou lieux ?<a class="headerlink" href="#entites-ou-lieux" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Notion GLPI</th>
+<th>Représente</th>
+<th>Sert à</th>
+<th>Chez Schaffter Pives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entité</strong></td>
+<td>Une partie de l'organisation</td>
+<td>Cloisonner les droits et la visibilité, rattacher le budget</td>
+<td><strong>Un département</strong> de l'organigramme (exigence : organisation <em>par département</em>)</td>
+</tr>
+<tr>
+<td><strong>Lieu</strong></td>
+<td>Un endroit physique</td>
+<td>Permettre au technicien de trouver le matériel, relier un PC à un switch</td>
+<td>Site → bâtiment → bureau/salle</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux axes sont indépendants : un ordinateur de <em>Clientèle Yverdon</em> (entité) est dans <em>Yverdon-les-Bains &gt; Bâtiment R&amp;D &gt; Service client Y1</em> (lieu). Les lieux sont créés dans l'entité racine en mode récursif pour être utilisables par tous les départements.
+Le Marketing n'apparaît sur aucun site dans le schéma des sites : il a été placé à <strong>Lausanne</strong>, avec la direction.</p>
+<h2 id="choix-des-ci-elements-de-configuration">Choix des CI (éléments de configuration)<a class="headerlink" href="#choix-des-ci-elements-de-configuration" title="Permanent link">&para;</a></h2>
+<p>Selon ITIL, un CI est tout élément à gérer pour fournir un service (matériel, logiciel, personnes, documentation, contrats…). Pour le POC, on gère les CI qui portent la valeur et les risques du parc décrit dans l'organigramme :</p>
+<table>
+<thead>
+<tr>
+<th>CI gérés</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ordinateurs</strong> (PC fixes, laptops, Mac)</td>
+<td>~120 postes, cœur du parc et des tickets</td>
+</tr>
+<tr>
+<td><strong>Imprimantes</strong> (MFP, étiqueteuses)</td>
+<td>20 MFP et 3 étiqueteuses, compteurs et consommables suivis par SNMP</td>
+</tr>
+<tr>
+<td><strong>Matériels réseau</strong> (switch, routeur)</td>
+<td>Dépendance de tous les services ; liaison PC ↔ port de switch</td>
+</tr>
+<tr>
+<td><strong>Logiciels et licences</strong></td>
+<td>Conformité (nombre de licences) et coûts</td>
+</tr>
+<tr>
+<td><strong>Utilisateurs et groupes</strong></td>
+<td>Importés du LDAP : propriétaires des CI, demandeurs, techniciens</td>
+</tr>
+<tr>
+<td><strong>Contrats et fournisseurs</strong></td>
+<td>Garantie, maintenance, coûts liés au matériel</td>
+</tr>
+</tbody>
+</table>
+<p>Hors périmètre du POC (à ajouter plus tard) : téléphones, écrans, périphériques, câbles et baies – peu de valeur ou peu d'incidents à ce stade, ou suivis indirectement par l'inventaire agent.</p>
+<p>Chaque CI porte trois familles d'informations :</p>
+<ul>
+<li><strong>techniques</strong> : type, fabricant, modèle, n° de série, OS, IP/MAC, ports ;</li>
+<li><strong>administratives</strong> : n° d'inventaire automatique (<code>SP-0001</code>…), entité, lieu, utilisateur, statut ;</li>
+<li><strong>financières</strong> : date et prix d'achat, fournisseur, n° de commande et d'immobilisation, garantie, amortissement (linéaire 4 ans), contrat.</li>
+</ul>
+<h2 id="convention-de-nommage">Convention de nommage<a class="headerlink" href="#convention-de-nommage" title="Permanent link">&para;</a></h2>
+<p><code>TYPE-SITE-DEPT-NNN</code>, par exemple <code>PC-RCV-PROD-001</code>, <code>MFP-LSN-RH-01</code>, <code>SW-LSN-01</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Valeurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TYPE</td>
+<td>PC (fixe), LT (laptop), MAC, MFP, ETQ (étiqueteuse), PRN (imprimante), SW (switch), RT (routeur)</td>
+</tr>
+<tr>
+<td>SITE</td>
+<td>LSN (Lausanne), RCV (Reconvilier), YVD (Yverdon-les-Bains), LAB (infrastructure du labo)</td>
+</tr>
+<tr>
+<td>DEPT</td>
+<td>PROD, SCY / SCR (service client Yverdon / Reconvilier), MKT, RH, FIN, RD, INF…</td>
+</tr>
+<tr>
+<td>NNN</td>
+<td>numéro d'ordre</td>
+</tr>
+</tbody>
+</table>
+<p>Le nom indique immédiatement la nature, le site et le département du matériel ; il est aussi utilisé par une règle d'import (chapitre 10).</p>
+<h2 id="snmp-imprimante-simulee">SNMP : imprimante simulée<a class="headerlink" href="#snmp-imprimante-simulee" title="Permanent link">&para;</a></h2>
+<p>Aucune imprimante réseau réelle n'est disponible dans le labo. L'imprimante est donc <strong>simulée</strong> : la VM <code>snmp-printer-01</code> rejoue avec <strong>snmpsim</strong> l'enregistrement SNMP complet d'une <strong>vraie imprimante Brother HL-5370DW</strong> (217 OID : Printer-MIB, compteur de pages, consommables, interfaces et MAC réelles, n° de série), issu des données de test du projet libre LibreNMS. Seuls le nom, l'emplacement, le contact et l'IP ont été adaptés au labo. GLPI la reconnaît comme une <strong>imprimante</strong> (et non comme un serveur Linux). La communauté SNMP v2c est privée (pas <code>public</code>) et limitée au réseau du labo ; <strong>SNMPv3</strong> (authentification + chiffrement) est recommandé en production.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

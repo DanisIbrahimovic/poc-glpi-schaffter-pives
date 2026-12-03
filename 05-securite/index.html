@@ -1,0 +1,965 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Preuve de concept GLPI 12 (module GSI, CPNV) – installation, LDAP, inventaire, SNMP, helpdesk">
+      
+      
+        <meta name="author" content="Danis Ibrahimovic">
+      
+      
+      
+        <link rel="prev" href="../04-installation/">
+      
+      
+        <link rel="next" href="../06-ldap/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Sécurité - POC GLPI – Schaffter Pives</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mise-en-place-de-la-securite" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="POC GLPI – Schaffter Pives" class="md-header__button md-logo" aria-label="POC GLPI – Schaffter Pives" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            POC GLPI – Schaffter Pives
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sécurité
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="POC GLPI – Schaffter Pives" class="md-nav__button md-logo" aria-label="POC GLPI – Schaffter Pives" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    POC GLPI – Schaffter Pives
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil – connexions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-contexte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contexte et objectifs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-choix-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choix techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sécurité
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sécurité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#serveur-web-et-php-srv-gsi-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serveur web et PHP (SRV-GSI-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comptes-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comptes GLPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annuaire-srv-lin1-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annuaire (SRV-LIN1-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#systemes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systèmes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ameliorations-recommandees-pour-la-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Améliorations recommandées pour la production
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-ldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connexion LDAP et habilitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entités, lieux, bureaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-saisie-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saisie manuelle des CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents Linux et Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-snmp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Découverte et inventaire SNMP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-helpdesk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helpdesk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tests du helpdesk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mises à jour et sauvegardes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-problemes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problèmes rencontrés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mise-en-place-de-la-securite">Mise en place de la sécurité<a class="headerlink" href="#mise-en-place-de-la-securite" title="Permanent link">&para;</a></h1>
+<h2 id="serveur-web-et-php-srv-gsi-01">Serveur web et PHP (SRV-GSI-01)<a class="headerlink" href="#serveur-web-et-php-srv-gsi-01" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Mise en œuvre</th>
+<th>Contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seul <code>glpi/public</code> est exposé</td>
+<td><code>DocumentRoot /var/www/glpi/public</code> + réécriture vers <code>index.php</code> (règles de la doc GLPI)</td>
+<td><code>config</code>, <code>files</code>, <code>vendor</code> inaccessibles par le web</td>
+</tr>
+<tr>
+<td>Données hors du web</td>
+<td><code>/etc/glpi</code>, <code>/var/lib/glpi</code>, <code>/var/log/glpi</code> via <code>inc/downstream.php</code> + <code>local_define.php</code></td>
+<td>contrôle de prérequis GLPI « Permissions pour les dossiers de données » OK</td>
+</tr>
+<tr>
+<td>Droits</td>
+<td>code <code>root:root</code> (lecture seule pour <code>www-data</code>) ; <code>/etc/glpi</code> <code>750</code>, fichiers <code>640</code> (clé <code>glpicrypt.key</code>, <code>config_db.php</code>)</td>
+<td><code>ls -l /etc/glpi</code></td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>Certificat signé par la <strong>CA du labo</strong> « Schaffter Pives Lab CA » (SAN : FQDN, nom court, IP), TLS 1.2/1.3 uniquement</td>
+<td><code>curl --cacert ca.crt https://srv-gsi-01.schaffter.lan/</code> → 200</td>
+</tr>
+<tr>
+<td>HTTP → HTTPS</td>
+<td>vhost <code>:80</code> : redirection 301</td>
+<td><code>curl -I http://10.10.10.20/</code> → 301</td>
+</tr>
+<tr>
+<td>En-têtes</td>
+<td>HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> ; <code>ServerTokens Prod</code>, <code>ServerSignature Off</code>, <code>TraceEnable Off</code> (<code>zz-security-hardening.conf</code>)</td>
+<td><code>Server: Apache</code> sans version</td>
+</tr>
+<tr>
+<td>Cookies de session</td>
+<td><code>session.cookie_secure = On</code>, <code>cookie_httponly = On</code>, <code>cookie_samesite = Lax</code>, <code>use_strict_mode</code>, <code>expose_php = Off</code></td>
+<td><code>Set-Cookie: …; secure; HttpOnly; SameSite=Lax</code></td>
+</tr>
+<tr>
+<td>Installateur</td>
+<td><code>install/install.php</code> supprimé</td>
+<td>pas d'alerte sur la page d'accueil</td>
+</tr>
+<tr>
+<td>Données de démonstration</td>
+<td>tableaux de bord de démonstration désactivés</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="comptes-glpi">Comptes GLPI<a class="headerlink" href="#comptes-glpi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Les 4 comptes par défaut ont un <strong>nouveau mot de passe</strong> ; <code>normal</code> et <code>post-only</code> sont <strong>désactivés</strong> ; <code>glpi</code> est gardé comme compte de secours ; super-admin <strong>nominatif</strong> <code>dibrahimovic</code>.</li>
+<li>Contrôle : <code>glpi/glpi</code>, <code>tech/tech</code>, <code>normal/normal</code>, <code>post-only/postonly</code> → « Identifiant ou mot de passe incorrect ».</li>
+</ul>
+<p><img alt="Connexion glpi/glpi refusée" src="../images/securite-login-glpi-glpi-refuse.png" /></p>
+<ul>
+<li><strong>Politique de mots de passe</strong> des comptes locaux (<em>Configuration &gt; Générale &gt; Sécurité</em>) : 8 caractères minimum, chiffre, minuscule, majuscule et symbole obligatoires. Les comptes de l'entreprise s'authentifient au LDAP.</li>
+<li>GLPI 12 demande une <strong>ré-authentification</strong> avant d'ouvrir les pages sensibles (annuaires LDAP, liaison annuaire, inventaire).</li>
+<li><strong>API REST</strong> activée uniquement pour les scripts de configuration : client API limité à l'IP du poste d'administration, authentification par jeton personnel (stocké chiffré par GLPI), connexion par identifiant/mot de passe désactivée.</li>
+<li>Agents d'inventaire : <strong>authentification HTTP Basic obligatoire</strong> (<em>Administration &gt; Inventaire &gt; Authentification des agents</em>).</li>
+</ul>
+<p><img alt="Page d'accueil admin sans alerte de sécurité" src="../images/glpi-accueil-admin.png" /></p>
+<h2 id="annuaire-srv-lin1-01">Annuaire (SRV-LIN1-01)<a class="headerlink" href="#annuaire-srv-lin1-01" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>StartTLS obligatoire</strong> : <code>olcSecurity: simple_bind=128</code> – un bind par mot de passe sans chiffrement est refusé (« Confidentiality required »).</li>
+<li><strong>ACL</strong> :</li>
+<li><code>userPassword</code> : modifiable par son propriétaire, utilisable pour l'authentification, illisible par tous les autres ;</li>
+<li><code>cn=glpi-bind</code> : <strong>lecture seule</strong> de <code>ou=users</code> et <code>ou=groups</code> (et de la racine pour y chercher), rien d'autre ;</li>
+<li>chaque utilisateur lit sa propre fiche ; l'accès anonyme ne voit rien.</li>
+<li>Mots de passe hachés <code>{SSHA}</code>.</li>
+</ul>
+<h2 id="systemes">Systèmes<a class="headerlink" href="#systemes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>SRV-GSI-01</th>
+<th>SRV-LIN1-01</th>
+<th>Autres Debian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pare-feu <code>ufw</code> (refus par défaut)</td>
+<td>22, 80, 443 ; 62354 (agent) depuis 10.10.10.0/24</td>
+<td>22 ; 389 depuis 10.10.10.0/24</td>
+<td>snmp-printer-01 : 22 ; 161/udp depuis 10.10.10.0/24</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td><code>PermitRootLogin no</code>, clé uniquement ; mot de passe autorisé <strong>seulement pour <code>danis</code></strong> (exigence du POC)</td>
+<td>clé uniquement, root interdit</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>root</td>
+<td>verrouillé (administration par <code>sudo</code> avec mot de passe)</td>
+<td>idem</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Mises à jour</td>
+<td><code>unattended-upgrades</code> (sécurité, quotidien)</td>
+<td>idem</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Service SNMP simulé</td>
+<td>—</td>
+<td>—</td>
+<td>compte dédié, <code>NoNewPrivileges</code>, <code>ProtectSystem=strict</code>, <code>PrivateTmp</code>, seule capacité <code>CAP_NET_BIND_SERVICE</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Tous les mots de passe techniques (base de données, bind LDAP, agents, jeton API, communauté SNMP, clés de la CA) sont générés aléatoirement et stockés <strong>uniquement</strong> dans <code>secrets/</code> (exclu de Git). Ce wiki public n'en contient aucun ; la communauté SNMP est masquée sur les captures.</li>
+<li>Les scripts reçoivent les secrets par fichiers temporaires effacés après usage, et le mot de passe <code>sudo</code> par l'entrée standard (jamais en argument de commande).</li>
+<li>Le mot de passe en clair laissé par l'installation Windows (<code>Panther\unattend.xml</code>) est supprimé au premier démarrage.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Choix propre au labo</p>
+<p>Pour faciliter la démonstration, les comptes saisis à la main (compte système, comptes GLPI, comptes LDAP de démonstration) partagent un même mot de passe, donné dans l'annexe du PDF. En production, chaque compte aurait un mot de passe unique (comme les comptes de service ci-dessus) et l'accès SSH par mot de passe serait désactivé.</p>
+</div>
+<h2 id="ameliorations-recommandees-pour-la-production">Améliorations recommandées pour la production<a class="headerlink" href="#ameliorations-recommandees-pour-la-production" title="Permanent link">&para;</a></h2>
+<p>SNMPv3 au lieu de v2c ; certificats d'une CA d'entreprise (et import de la CA sur les postes par GPO) ; double authentification (2FA) pour les comptes GLPI locaux (disponible dans GLPI 12) ; sauvegardes copiées hors du serveur ; supervision (Wazuh, Zabbix) ; relais mail authentifié pour les notifications.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
